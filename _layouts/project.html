@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ko' }}">
+  {% include head.html %}
+  <body class="portfolio-page case-study-page">
+    {% include site-header.html %}
+
+    <main class="case-study-main">
+      <article class="container case-study-container">
+        <nav class="case-study-breadcrumb" aria-label="프로젝트 탐색">
+          <a class="text-link" href="{{ '/#projects' | relative_url }}">
+            <i class="fas fa-arrow-left" aria-hidden="true"></i> 포트폴리오로 돌아가기
+          </a>
+        </nav>
+
+        <header class="case-study-hero">
+          <div class="case-study-meta">
+            <span>{{ page.category }}</span>
+            <span>{{ page.period }}</span>
+          </div>
+          <h1>{{ page.title }}</h1>
+          {% if page.title_en %}
+            <p class="case-study-title-en">{{ page.title_en }}</p>
+          {% endif %}
+          {% if page.subtitle %}
+            <p class="case-study-subtitle">{{ page.subtitle }}</p>
+          {% endif %}
+
+          {% if page.tags %}
+            <div class="project-tags" aria-label="기술 스택">
+              {% for tag in page.tags %}<span>{{ tag }}</span>{% endfor %}
+            </div>
+          {% endif %}
+
+          <div class="case-study-actions">
+            {% if page.external_url and page.external_url != "" %}
+              <a class="button button-primary" href="{{ page.external_url }}" target="_blank" rel="noopener noreferrer">
+                <i class="fas fa-external-link-alt" aria-hidden="true"></i> {{ page.external_label | default: '관련 링크' }}
+              </a>
+            {% endif %}
+            <a class="button button-secondary" href="{{ '/cv/' | relative_url }}">
+              <i class="fas fa-file-alt" aria-hidden="true"></i> 전체 CV 보기
+            </a>
+          </div>
+        </header>
+
+        {% if page.summary_en %}
+          <section class="case-study-en-summary" aria-label="English Summary">
+            <p class="case-study-kicker">Executive Summary (EN)</p>
+            <p>{{ page.summary_en }}</p>
+          </section>
+        {% endif %}
+
+        <div class="case-study-body">
+          {{ content }}
+        </div>
+
+        <footer class="case-study-footer-nav">
+          <div>
+            <p class="case-study-kicker">Updated {{ page.updated_at }}</p>
+            <p class="case-study-footer-note">이 문서는 단일 커리어 마스터 데이터에서 자동 동기화됩니다.</p>
+          </div>
+          <div class="case-study-actions">
+            <a class="button button-secondary" href="{{ '/#projects' | relative_url }}">다른 케이스 스터디</a>
+            <a class="button button-primary" href="{{ '/cv/' | relative_url }}">인터랙티브 CV 보기</a>
+          </div>
+        </footer>
+      </article>
+    </main>
+
+    {% include site-footer.html %}
+    <button class="scroll-top" id="scrollTop" type="button" aria-label="맨 위로 이동"><i class="fas fa-arrow-up" aria-hidden="true"></i></button>
+    <script src="{{ '/assets/js/site-shell.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+    <script src="{{ '/assets/js/portfolio.js' | relative_url }}?v={{ site.time | date: '%s' }}"></script>
+  </body>
+</html>

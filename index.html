@@ -1,11 +1,12 @@
 ---
 layout: null
-title: GooDongWoo - SW Engineer & AI Researcher
-description: 구동우의 소프트웨어 엔지니어링, AI 연구, 프로젝트와 기술 블로그
+title: GooDongWoo - Software & AI Systems Engineer
+description: 구동우의 소프트웨어 엔지니어링, 검증 자동화, AI 에이전트·RAG 시스템 포트폴리오와 기술 블로그
 stylesheet: /assets/css/portfolio.css
 standalone_style: true
 body_class: portfolio-page
 ---
+{% assign career = site.data.career %}
 <!doctype html>
 <html lang="{{ site.lang | default: 'ko' }}">
   {% include head.html %}
@@ -16,12 +17,12 @@ body_class: portfolio-page
       <section class="hero" id="home">
         <div class="container hero-content">
           <div class="hero-text">
-            <p class="hero-kicker">Software Engineer · AI Researcher</p>
-            <h1>문제를 끝까지 파고드는<br><span>엔지니어 구동우</span>입니다.</h1>
-            <p class="hero-description">삼성메디슨에서 의료 진단기기 소프트웨어를 개발하고, 자원 적응형 AI와 시스템 최적화를 연구합니다.</p>
+            <p class="hero-kicker">{{ career.profile.hero.kicker }}</p>
+            <h1>{{ career.profile.hero.title_line1_ko }}<br><span>{{ career.profile.hero.title_highlight_ko }}</span><br>{{ career.profile.hero.title_suffix_ko }}</h1>
+            <p class="hero-description">{{ career.profile.hero.description_ko }}</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="{{ '/cv/' | relative_url }}">CV 보기 <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
-              <a class="button button-secondary" href="#projects">프로젝트 보기</a>
+              <a class="button button-primary" href="{{ '/cv/' | relative_url }}">CV 보기 (EN/KO · PDF) <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+              <a class="button button-secondary" href="#projects">케이스 스터디 보기</a>
             </div>
           </div>
           <figure class="profile-card">
@@ -33,17 +34,20 @@ body_class: portfolio-page
 
       <section class="section about-section" id="about">
         <div class="container">
-          <header class="section-heading"><p>About</p><h2>기초부터 제품까지 연결합니다</h2></header>
+          <header class="section-heading"><p>About</p><h2>문제를 재현 가능한 시스템으로 바꿉니다</h2></header>
           <div class="about-grid">
             <div class="about-copy">
-              <p>경희대학교 컴퓨터공학과와 전자공학과를 복수전공해 최우등 졸업했으며, 현재 삼성메디슨에서 의료 진단기기 테스트 인터페이스와 통신 미들웨어를 개발하고 있습니다.</p>
-              <p>다중 출구 신경망 연구를 J-KICS에 공동 1저자로 게재했고, 2024 ICPC 서울 리저널 본선에 진출했습니다. 알고리즘, 시스템, AI 사이의 경계를 넘나들며 측정 가능한 결과를 만드는 일을 좋아합니다.</p>
-              <div class="skill-list" aria-label="주요 기술"><span>C++17</span><span>Python</span><span>C#/.NET</span><span>PyTorch</span><span>Linux</span><span>SQL</span></div>
+              {% for paragraph in career.profile.about_paragraphs_ko %}
+                <p>{{ paragraph }}</p>
+              {% endfor %}
+              <div class="skill-list" aria-label="주요 기술">
+                {% for skill in career.profile.featured_skills %}<span>{{ skill }}</span>{% endfor %}
+              </div>
             </div>
             <dl class="proof-grid">
-              <div><dt>4.31 / 4.50</dt><dd>GPA · 최우등 총장상</dd></div>
-              <div><dt>2</dt><dd>학술 연구 논문</dd></div>
-              <div><dt>43rd</dt><dd>2024 ICPC 서울 리저널</dd></div>
+              {% for item in career.profile.proof_points %}
+                <div><dt>{{ item.value }}</dt><dd>{{ item.label_ko }}</dd></div>
+              {% endfor %}
             </dl>
           </div>
         </div>
@@ -51,19 +55,32 @@ body_class: portfolio-page
 
       <section class="section projects-section" id="projects">
         <div class="container">
-          <header class="section-heading"><p>Selected Work</p><h2>프로젝트와 연구</h2><span>문제, 구현, 결과가 분명한 작업을 선별했습니다.</span></header>
+          <header class="section-heading"><p>Selected Case Studies</p><h2>대표 프로젝트와 연구</h2><span>문제 정의, 설계 선택, 아키텍처, 검증 결과를 케이스 스터디로 정리했습니다.</span></header>
           <div class="projects-grid">
             {% for project in site.data.projects %}
               <article class="project-card reveal">
+                <div class="project-card-meta">
+                  <span>{{ project.category }}</span>
+                  <span>{{ project.period }}</span>
+                </div>
                 <div class="project-tags">{% for tag in project.tags %}<span>{{ tag }}</span>{% endfor %}</div>
                 <h3>{{ project.title }}</h3>
                 <p>{{ project.description }}</p>
-                {% assign first_char = project.url | slice: 0 %}
-                <a href="{% if first_char == '/' %}{{ project.url | relative_url }}{% else %}{{ project.url }}{% endif %}"{% unless first_char == '/' %} target="_blank" rel="noopener noreferrer"{% endunless %}><i class="{{ project.icon }}" aria-hidden="true"></i> {{ project.link_label }}</a>
+                <div class="project-card-actions">
+                  {% assign first_char = project.url | slice: 0 %}
+                  <a href="{% if first_char == '/' %}{{ project.url | relative_url }}{% else %}{{ project.url }}{% endif %}"{% unless first_char == '/' %} target="_blank" rel="noopener noreferrer"{% endunless %}>
+                    <i class="{{ project.icon }}" aria-hidden="true"></i> {{ project.link_label }}
+                  </a>
+                  {% if project.external_url and project.external_url != "" %}
+                    <a class="project-external-link" href="{{ project.external_url }}" target="_blank" rel="noopener noreferrer">
+                      <i class="fas fa-external-link-alt" aria-hidden="true"></i> {{ project.external_label }}
+                    </a>
+                  {% endif %}
+                </div>
               </article>
             {% endfor %}
           </div>
-          <div class="section-action"><a class="button button-secondary" href="{{ '/cv/' | relative_url }}">전체 경력과 프로젝트 보기</a></div>
+          <div class="section-action"><a class="button button-secondary" href="{{ '/cv/' | relative_url }}">전체 경력·프로젝트·수상 CV 보기</a></div>
         </div>
       </section>
 
@@ -84,7 +101,11 @@ body_class: portfolio-page
       <section class="section contact-section" id="contact">
         <div class="container contact-panel">
           <div><p>Get in touch</p><h2>함께 풀어볼 문제가 있나요?</h2></div>
-          <div class="contact-actions"><a class="button button-primary" href="mailto:{{ site.data.profile.email }}">이메일 보내기</a><a class="button button-secondary" href="{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></div>
+          <div class="contact-actions">
+            <a class="button button-primary" href="mailto:{{ site.data.profile.email }}">이메일 보내기</a>
+            <a class="button button-secondary" href="{{ site.data.profile.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a class="button button-secondary" href="{{ site.data.profile.linkedin }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          </div>
         </div>
       </section>
     </main>

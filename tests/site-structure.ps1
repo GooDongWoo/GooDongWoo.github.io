@@ -21,6 +21,9 @@ Assert-True ('/repo/tests/site-structure.ps1' -match $sourceExclusionPattern) 'S
 $requiredFiles = @(
     '_data/profile.yml',
     '_data/projects.yml',
+    '_data/career.yml',
+    '_data/social.yml',
+    '_layouts/project.html',
     '_includes/site-header.html',
     '_includes/site-footer.html',
     'assets/css/site-shell.css',
@@ -52,9 +55,13 @@ Assert-True ($homePage.Contains('site.posts')) 'Home must render recent posts or
 $cv = Read-RepoFile 'cv/index.html'
 Assert-True ($cv.StartsWith("---`n")) 'CV must contain Jekyll front matter.'
 Assert-True ($cv.Contains('{% include site-header.html %}')) 'CV must use the shared site header.'
+Assert-True ($cv.Contains('site.data.career')) 'CV must render from shared career SSOT data.'
 foreach ($id in @('langEnBtn', 'langKoBtn', 'themeToggleBtn', 'printBtn', 'exportPdfBtn', 'cvContent')) {
     Assert-True (([regex]::Matches($cv, "id=`"$id`"")).Count -eq 1) "CV control id must occur exactly once: $id"
 }
+
+$caseStudies = Get-ChildItem (Join-Path $repoRoot '_projects') -Filter '*.md' -ErrorAction SilentlyContinue
+Assert-True ($caseStudies.Count -ge 5) 'Portfolio must include at least five generated case studies.'
 
 $portfolioScript = Read-RepoFile 'assets/js/portfolio.js'
 foreach ($obsolete in @('createParticles', 'contactForm', 'lazyImages', 'createDarkModeToggle', 'data-target')) {

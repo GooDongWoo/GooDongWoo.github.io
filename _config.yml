@@ -55,11 +55,17 @@ sass:
 # Replace this value and uncomment to enable Disqus
 # disqus: xxxxxx
 
+# Collections
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
 # Specify the author for blog posts
 author:
   name: GooDongWoo
   url: https://github.com/GooDongWoo/
-  email: wendy1301@naver.com
+  email: gdw9947@gmail.com
 
 # Defaults for SEO & Layout
 defaults:
@@ -70,4 +76,13 @@ defaults:
       layout: "post"
       author: "GooDongWoo"
       image: "/avatar.jpeg"
+  - scope:
+      path: ""
+      type: "projects"
+    values:
+      layout: "project"
+      author: "GooDongWoo"
+      image: "/avatar.jpeg"
+      stylesheet: "/assets/css/portfolio.css"
+      standalone_style: true
 
