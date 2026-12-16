@@ -1,0 +1,314 @@
+---
+import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
+import { CV, SOCIALS } from "@consts"
+import { PUBLICATIONS_LIST } from "@data/publications"
+
+const honors = [
+  {
+    date: "Dec 2026",
+    en: { title: "Excellence Award (우수상), AI SW Refactoring Contest", org: "Samsung Medison S/W Development Group" },
+    ko: { title: "AI SW Refactoring 대회 우수상", org: "삼성메디슨 S/W 개발그룹" },
+  },
+  {
+    date: "May 2025",
+    en: { title: "Academic Excellence Award (3rd Place), Embedded Track", org: "Samsung Software Academy for Youth (SSAFY)" },
+    ko: { title: "SSAFY 임베디드 트랙 성적 우수상 (3위)", org: "삼성 청년 SW 아카데미 (SSAFY)" },
+  },
+  {
+    date: "Feb 2025",
+    en: { title: "Valedictorian (President's Award / 총장상)", org: "College of Electronics & Information, Kyung Hee University" },
+    ko: { title: "전자정보대학 최우등 수석 졸업 (총장상)", org: "경희대학교" },
+  },
+  {
+    date: "Dec 2024",
+    en: { title: "Best Poster Award (1st Place)", org: "Undergraduate Research Festival, Kyung Hee University" },
+    ko: { title: "학부생 연구 학술제 포스터 최우수상 (1위)", org: "경희대학교" },
+  },
+  {
+    date: "Nov 2024",
+    en: { title: "2024 ICPC Asia Seoul Regional Finals (Honorable Mention, 43rd)", org: "ICPC Asia Seoul Regional Onsite Contest" },
+    ko: { title: "2024 ICPC Asia Seoul Regional 본선 진출 (43위, 장려)", org: "ICPC 서울 리저널" },
+  },
+  {
+    date: "Oct 2024",
+    en: { title: "Excellence Award (2nd Place), KHU Fall Programming Contest", org: "KHU Software Education Center" },
+    ko: { title: "경희대학교 추계 프로그래밍 경시대회 우수상 (2위)", org: "경희대학교 소프트웨어융합교육원" },
+  },
+]
+
+const skills = [
+  { group: "Languages", items: ["C# (.NET)", "Python", "C++ (C++17)", "TypeScript", "C", "JavaScript", "SQL"] },
+  { group: "AI, Agents & RAG", items: ["MCP / FastMCP", "Qdrant Hybrid RAG", "PyTorch", "Faster R-CNN / ViT", "scikit-learn", "OpenCV"] },
+  { group: "Web, Systems & DevOps", items: ["Next.js", "Node.js", "Prisma", "Linux / POSIX", "Docker", "SQLite / MySQL", "Git / GitHub Actions"] },
+  { group: "Network & Embedded", items: ["TCP/IP Socket", "MQTT", "Raspberry Pi", "Arduino"] },
+]
+---
+
+<PageLayout title={CV.TITLE} description={CV.DESCRIPTION}>
+  <TopLayout>
+    <div class="animate flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
+          Curriculum Vitae
+        </h1>
+        <div class="mt-1">
+          DongWoo Goo (구동우) · Software Engineer &amp; AI Systems
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 print:hidden">
+        <div class="inline-flex rounded-full border border-black/15 dark:border-white/20 p-0.5 text-xs font-semibold">
+          <button type="button" id="cv-lang-en" class="px-3 py-1 rounded-full bg-black dark:bg-white text-white dark:text-black blend">EN</button>
+          <button type="button" id="cv-lang-ko" class="px-3 py-1 rounded-full hover:bg-black/5 dark:hover:bg-white/15 blend">KO</button>
+        </div>
+        <button
+          type="button"
+          id="cv-print-btn"
+          class="px-3 py-1.5 text-xs font-semibold rounded-full border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+        >
+          Print / Save PDF
+        </button>
+      </div>
+    </div>
+  </TopLayout>
+
+  <BottomLayout>
+    <div id="cv-root" data-lang="en" class="space-y-10">
+      <!-- Contact Bar -->
+      <section class="animate flex flex-wrap gap-x-5 gap-y-2 pb-6 border-b border-black/10 dark:border-white/25 text-sm">
+        {SOCIALS.map((s) => (
+          <a href={s.HREF} target="_blank" rel="noopener noreferrer" class="underline decoration-black/25 dark:decoration-white/35 underline-offset-4 hover:text-black dark:hover:text-white blend">
+            {s.NAME}: {s.TEXT}
+          </a>
+        ))}
+        <a href="https://solved.ac/gdw1301" target="_blank" rel="noopener noreferrer" class="underline decoration-black/25 dark:decoration-white/35 underline-offset-4 hover:text-black dark:hover:text-white blend">
+          Solved.ac: gdw1301
+        </a>
+      </section>
+
+      <!-- Summary -->
+      <section class="animate space-y-2">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white">
+          <span class="lang-en">Summary</span>
+          <span class="lang-ko">요약</span>
+        </h2>
+        <p class="text-sm leading-relaxed lang-en">
+          Software Engineer at Samsung Medison specializing in system optimization, diagnostic middleware, local hybrid RAG &amp; MCP tooling, and efficient deep learning. Valedictorian (President's Award, GPA 4.31/4.50) in Electronic Engineering and Computer Science at Kyung Hee University, co-first author in J-KICS (SCOPUS), and 2024 ICPC Asia Seoul Regional Finalist.
+        </p>
+        <p class="text-sm leading-relaxed lang-ko">
+          삼성메디슨에서 의료 진단기기 테스트 인터페이스와 통신 미들웨어를 개발하고 있으며, 로컬 하이브리드 RAG·MCP 서버, AI 자동화 도구, 자원 적응형 딥러닝을 연구·구현하는 소프트웨어 엔지니어입니다. 경희대학교 전자·컴퓨터공학 복수전공 최우등 수석(총장상, GPA 4.31/4.50) 졸업, J-KICS(SCOPUS) 논문 공동 1저자, 2024 ICPC 서울 리저널 본선 진출.
+        </p>
+      </section>
+
+      <!-- Experience -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Work Experience</span>
+          <span class="lang-ko">경력</span>
+        </h2>
+        <div class="space-y-4">
+          <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+            <div>
+              <div class="font-semibold text-black dark:text-white">Samsung Medison (삼성메디슨)</div>
+              <div class="text-sm opacity-80">Software Engineer</div>
+            </div>
+            <div class="text-xs uppercase opacity-70 sm:text-right">Jul 2025 – Present · Seoul</div>
+          </div>
+          <ul class="list-disc pl-5 text-sm space-y-1.5 lang-en">
+            <li>Develop and maintain C#/.NET and Python test interfaces, diagnostic tooling, and TCP communication middleware for medical diagnostic systems.</li>
+            <li>Awarded Excellence Award at the Samsung Medison AI SW Refactoring Contest (Dec 2026).</li>
+          </ul>
+          <ul class="list-disc pl-5 text-sm space-y-1.5 lang-ko">
+            <li>C#/.NET·Python 기반 의료 진단기기 테스트 인터페이스, 진단 도구 및 TCP 통신 미들웨어 개발·운영.</li>
+            <li>삼성메디슨 2026 AI SW Refactoring 대회 우수상 수상 (2026.12).</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Education -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Education</span>
+          <span class="lang-ko">학력 및 교육</span>
+        </h2>
+        <div class="space-y-5">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-black dark:text-white">Kyung Hee University (경희대학교)</div>
+                <div class="text-sm opacity-80">
+                  <span class="lang-en">B.S. in Electronic Engineering &amp; Computer Science (Double Major) · Valedictorian (President's Award)</span>
+                  <span class="lang-ko">전자공학과 · 컴퓨터공학과 복수전공 학사 · 최우등 수석 졸업 (총장상)</span>
+                </div>
+              </div>
+              <div class="text-xs uppercase opacity-70 sm:text-right">Mar 2019 – Feb 2025</div>
+            </div>
+            <p class="text-sm mt-1.5 opacity-80">GPA: 4.31 / 4.50 (Major GPA: 4.30 / 4.50)</p>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <div>
+                <div class="font-semibold text-black dark:text-white">Samsung Software Academy for Youth (SSAFY)</div>
+                <div class="text-sm opacity-80">
+                  <span class="lang-en">Embedded Track · 3rd Place Academic Excellence Award</span>
+                  <span class="lang-ko">임베디드 트랙 · 성적 우수상 (3위)</span>
+                </div>
+              </div>
+              <div class="text-xs uppercase opacity-70 sm:text-right">Jan 2025 – May 2025</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Publications -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Publications</span>
+          <span class="lang-ko">학술 논문</span>
+        </h2>
+        <ul class="space-y-4">
+          {PUBLICATIONS_LIST.map((pub) => (
+            <li class="text-sm">
+              <div class="font-semibold text-black dark:text-white">{pub.title}</div>
+              <div class="opacity-80 mt-0.5">{pub.authors} · <em>{pub.venueShort}</em> ({pub.dateLabel})</div>
+              <div class="mt-1 flex flex-wrap gap-3 text-xs">
+                <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2 text-black dark:text-white">{pub.paperLabel} ↗</a>
+                {pub.codeUrl && <a href={pub.codeUrl} target="_blank" rel="noopener noreferrer" class="underline underline-offset-2">Code ↗</a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <!-- Selected Public Projects -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Selected Public Projects</span>
+          <span class="lang-ko">대표 공개 프로젝트</span>
+        </h2>
+        <ul class="space-y-4 text-sm">
+          <li>
+            <div class="flex flex-wrap justify-between gap-1">
+              <a href="https://github.com/GooDongWoo/obsidian-knowledge-mcp" target="_blank" rel="noopener noreferrer" class="font-semibold text-black dark:text-white underline underline-offset-2">Obsidian Knowledge MCP ↗</a>
+              <span class="text-xs opacity-70">Python · FastMCP · Qdrant · PyTorch</span>
+            </div>
+            <p class="mt-1 opacity-85 lang-en">Local-first MCP server with Single HTTP Daemon + lightweight Stdio Proxy architecture and hybrid RAG (BGE-m3-ko + BM25 + RRF + Cross-Encoder Reranker) with 5-layer resource guardrails.</p>
+            <p class="mt-1 opacity-85 lang-ko">Single HTTP Daemon + 경량 Stdio 프록시 구조와 Qdrant 하이브리드 RAG(BGE-m3-ko + BM25 + RRF + Reranker), 5단계 리소스 가드레일을 구현한 100% 로컬 MCP 서버.</p>
+          </li>
+          <li>
+            <div class="flex flex-wrap justify-between gap-1">
+              <a href="https://github.com/GooDongWoo/ax-issue-portal" target="_blank" rel="noopener noreferrer" class="font-semibold text-black dark:text-white underline underline-offset-2">AX Issue Portal ↗</a>
+              <span class="text-xs opacity-70">TypeScript · Next.js · Prisma · SQLite</span>
+            </div>
+            <p class="mt-1 opacity-85 lang-en">Full-stack Next.js App Router issue intake portal connecting structured submissions to Python AI automation pipelines via Outbox-Lite HMAC-SHA256 Webhooks and Human-in-the-Loop approvals.</p>
+            <p class="mt-1 opacity-85 lang-ko">HMAC-SHA256 서명 Webhook과 Human-in-the-Loop 승인 API로 Python AI 자동화 파이프라인을 트리거하는 Next.js 풀스택 이슈 포털.</p>
+          </li>
+          <li>
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="font-semibold text-black dark:text-white">Edge-Cloud Hybrid AGV Control System (SSAFY Excellence Project)</span>
+              <span class="text-xs opacity-70">C++ · Raspberry Pi · AWS EC2 · MQTT</span>
+            </div>
+            <p class="mt-1 opacity-85 lang-en">Split deterministic AGV control onto Raspberry Pi C++ daemons and cloud fleet monitoring onto an AWS EC2 socket/MQTT server with MySQL persistence.</p>
+            <p class="mt-1 opacity-85 lang-ko">Raspberry Pi C++ 제어 데몬과 AWS EC2 소켓·MQTT 관제 서버를 분리 설계한 하이브리드 AGV 시스템 (SSAFY 성적 우수상 3위).</p>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Honors & Certifications -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Honors, Awards &amp; Certifications</span>
+          <span class="lang-ko">수상 및 자격</span>
+        </h2>
+        <ul class="space-y-2.5 text-sm">
+          {honors.map((h) => (
+            <li class="flex flex-col sm:flex-row sm:justify-between gap-0.5">
+              <div>
+                <span class="font-semibold text-black dark:text-white lang-en">{h.en.title}</span>
+                <span class="font-semibold text-black dark:text-white lang-ko">{h.ko.title}</span>
+                <span class="opacity-75 lang-en"> — {h.en.org}</span>
+                <span class="opacity-75 lang-ko"> — {h.ko.org}</span>
+              </div>
+              <span class="text-xs opacity-70 shrink-0">{h.date}</span>
+            </li>
+          ))}
+        </ul>
+        <div class="pt-2 text-sm opacity-85">
+          <strong class="text-black dark:text-white">Certifications &amp; Languages:</strong>
+          Engineer Information Processing (정보처리기사) · Big Data Analytics Engineer (빅데이터분석기사) · OPIc IH
+        </div>
+      </section>
+
+      <!-- Technical Skills -->
+      <section class="animate space-y-4">
+        <h2 class="text-sm font-semibold uppercase tracking-wider text-black dark:text-white border-b border-black/10 dark:border-white/25 pb-2">
+          <span class="lang-en">Technical Skills</span>
+          <span class="lang-ko">기술 스택</span>
+        </h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {skills.map((group) => (
+            <div class="p-4 rounded-lg border border-black/15 dark:border-white/20">
+              <div class="text-xs font-semibold uppercase tracking-wide text-black dark:text-white mb-2">
+                {group.group}
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                {group.items.map((item) => (
+                  <span class="text-xs px-2 py-0.5 rounded bg-black/5 dark:bg-white/15 text-black/80 dark:text-white/80">
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    </div>
+  </BottomLayout>
+</PageLayout>
+
+<style>
+  #cv-root[data-lang="en"] .lang-ko {
+    display: none;
+  }
+  #cv-root[data-lang="ko"] .lang-en {
+    display: none;
+  }
+</style>
+
+<script is:inline>
+  function initCvControls() {
+    const root = document.getElementById("cv-root")
+    const enBtn = document.getElementById("cv-lang-en")
+    const koBtn = document.getElementById("cv-lang-ko")
+    const printBtn = document.getElementById("cv-print-btn")
+    if (!root || !enBtn || !koBtn) return
+
+    const active = ["bg-black", "dark:bg-white", "text-white", "dark:text-black"]
+    const inactive = ["hover:bg-black/5", "dark:hover:bg-white/15"]
+
+    function setLang(lang) {
+      root.setAttribute("data-lang", lang)
+      if (lang === "en") {
+        enBtn.classList.add(...active)
+        enBtn.classList.remove(...inactive)
+        koBtn.classList.remove(...active)
+        koBtn.classList.add(...inactive)
+      } else {
+        koBtn.classList.add(...active)
+        koBtn.classList.remove(...inactive)
+        enBtn.classList.remove(...active)
+        enBtn.classList.add(...inactive)
+      }
+    }
+
+    enBtn.addEventListener("click", () => setLang("en"))
+    koBtn.addEventListener("click", () => setLang("ko"))
+    printBtn?.addEventListener("click", () => window.print())
+  }
+
+  document.addEventListener("astro:after-swap", initCvControls)
+  initCvControls()
+</script>

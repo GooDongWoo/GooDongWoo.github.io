@@ -1,0 +1,150 @@
+---
+import PageLayout from "@layouts/PageLayout.astro"
+import TopLayout from "@layouts/TopLayout.astro"
+import BottomLayout from "@layouts/BottomLayout.astro"
+import { PUBLICATIONS } from "@consts"
+import { PUBLICATIONS_LIST } from "@data/publications"
+---
+
+<PageLayout title={PUBLICATIONS.TITLE} description={PUBLICATIONS.DESCRIPTION}>
+  <TopLayout>
+    <div class="animate">
+      <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
+        {PUBLICATIONS.TITLE}
+      </h1>
+      <div class="mt-1">
+        {PUBLICATIONS.DESCRIPTION}
+      </div>
+    </div>
+  </TopLayout>
+
+  <BottomLayout>
+    <div class="space-y-8">
+      {PUBLICATIONS_LIST.map((pub) => (
+        <article class="animate not-prose border-b border-black/10 dark:border-white/25 pb-8 last:border-none">
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="px-2 py-0.5 text-xs font-semibold rounded bg-black dark:bg-white text-white dark:text-black">
+              {pub.venueShort}
+            </span>
+            <span class="text-xs uppercase opacity-75">
+              {pub.dateLabel}
+            </span>
+            <span class="text-xs opacity-60">· {pub.role}</span>
+          </div>
+
+          <h2 class="text-lg font-semibold text-black dark:text-white leading-snug">
+            {pub.title}
+          </h2>
+
+          <p class="text-sm mt-1.5 text-black/80 dark:text-white/80">
+            {pub.authors}
+          </p>
+
+          <p class="text-sm italic opacity-75 mt-0.5">
+            {pub.venueFull}
+          </p>
+
+          <p class="text-sm mt-3 leading-relaxed">
+            {pub.summary}
+          </p>
+
+          <ul class="flex flex-wrap gap-1.5 mt-3">
+            {pub.tags.map((tag) => (
+              <li class="text-xs px-2 py-0.5 rounded bg-black/5 dark:bg-white/15 text-black/75 dark:text-white/75">
+                {tag}
+              </li>
+            ))}
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-2 mt-4">
+            <a
+              href={pub.paperUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3 py-1.5 text-xs font-semibold rounded border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+            >
+              {pub.paperLabel} ↗
+            </a>
+
+            {pub.codeUrl && (
+              <a
+                href={pub.codeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="px-3 py-1.5 text-xs font-semibold rounded border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+              >
+                Code ↗
+              </a>
+            )}
+
+            <button
+              type="button"
+              data-toggle-target={`abs-${pub.id}`}
+              class="pub-toggle-btn px-3 py-1.5 text-xs font-semibold rounded border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+            >
+              Abstract
+            </button>
+
+            <button
+              type="button"
+              data-toggle-target={`bib-${pub.id}`}
+              class="pub-toggle-btn px-3 py-1.5 text-xs font-semibold rounded border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+            >
+              BibTeX
+            </button>
+          </div>
+
+          <div
+            id={`abs-${pub.id}`}
+            class="hidden mt-4 p-4 rounded-lg border border-black/15 dark:border-white/20 bg-black/[0.02] dark:bg-white/[0.03] text-sm leading-relaxed"
+          >
+            {pub.abstract}
+          </div>
+
+          <div
+            id={`bib-${pub.id}`}
+            class="hidden mt-4 p-4 rounded-lg border border-black/15 dark:border-white/20 bg-black/[0.02] dark:bg-white/[0.03]"
+          >
+            <div class="flex justify-between items-center mb-2">
+              <span class="text-xs font-semibold uppercase opacity-70">BibTeX Citation</span>
+              <button
+                type="button"
+                data-copy-bib={pub.bibtex}
+                class="bib-copy-btn text-xs px-2.5 py-1 rounded border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+              >
+                Copy
+              </button>
+            </div>
+            <pre class="text-xs overflow-x-auto leading-relaxed font-mono whitespace-pre-wrap">{pub.bibtex}</pre>
+          </div>
+        </article>
+      ))}
+    </div>
+  </BottomLayout>
+</PageLayout>
+
+<script is:inline>
+  function initPubControls() {
+    document.querySelectorAll(".pub-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.getAttribute("data-toggle-target")
+        if (!id) return
+        const el = document.getElementById(id)
+        if (el) el.classList.toggle("hidden")
+      })
+    })
+    document.querySelectorAll(".bib-copy-btn").forEach((btn) => {
+      btn.addEventListener("click", async () => {
+        const text = btn.getAttribute("data-copy-bib") || ""
+        try {
+          await navigator.clipboard.writeText(text)
+          const orig = btn.textContent
+          btn.textContent = "Copied!"
+          setTimeout(() => { btn.textContent = orig }, 1500)
+        } catch {}
+      })
+    })
+  }
+  document.addEventListener("astro:after-swap", initPubControls)
+  initPubControls()
+</script>

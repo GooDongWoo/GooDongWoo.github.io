@@ -1,33 +1,89 @@
-# GooDongWoo.github.io
+![Astro Sphere Lighthouse Score](_astrosphere.jpg)
 
-구동우의 포트폴리오, CV, 기술 블로그를 제공하는 Jekyll 기반 GitHub Pages 사이트입니다.
+Astro Sphere is a static, minimalist, lightweight, lightning fast portfolio and blog theme based on my personal website.
 
-## 콘텐츠 관리
+It is primarily Astro, Tailwind and Typescript, with a very small amount of SolidJS for stateful components.
 
-- 프로필과 연락처: `_data/profile.yml`
-- 대표 프로젝트: `_data/projects.yml`
-- 전역 메뉴: `_data/navigation.yml`
-- 기술 글: `_posts/YYYY-MM-DD-title.md`
-- 상세 CV: `cv/index.html`
+## 🚀 Deploy your own
 
-공통 헤더와 푸터는 `_includes/site-header.html`, `_includes/site-footer.html`에서 관리합니다. 페이지별 스타일은 공통 `assets/css/site-shell.css` 위에 포트폴리오, 블로그, CV 스타일을 각각 추가합니다.
+[![Deploy with Vercel](_deploy_vercel.svg)](https://vercel.com/new/clone?repository-url=https://github.com/markhorn-dev/astro-sphere)  [![Deploy with Netlify](_deploy_netlify.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/markhorn-dev/astro-sphere)
 
-## 로컬 실행
+## 📋 Features
 
-Ruby와 Bundler를 설치한 뒤 실행합니다.
+- ✅ 100/100 Lighthouse performance
+- ✅ Responsive
+- ✅ Accessible
+- ✅ SEO-friendly
+- ✅ Typesafe
+- ✅ Minimal style
+- ✅ Light/Dark Theme
+- ✅ Animated UI
+- ✅ Tailwind styling
+- ✅ Auto generated sitemap
+- ✅ Auto generated RSS Feed
+- ✅ Markdown support
+- ✅ MDX Support (components in your markdown)
+- ✅ Searchable content (posts and projects)
+- ✅ Code Blocks - copy to clipboard
 
-```sh
-bundle install
-bundle exec jekyll serve
-```
+## 💯 Lighthouse score
+![Astro Sphere Lighthouse Score](_lighthouse.png)
 
-브라우저에서 `http://localhost:4000`을 엽니다. 배포 전 정적 빌드는 다음 명령으로 확인합니다.
+## 🕊️ Lightweight
+All pages under 100kb (including fonts)
 
-```sh
-bundle exec jekyll build
-powershell -ExecutionPolicy Bypass -File tests/site-structure.ps1
-```
+## ⚡︎ Fast
+Rendered in ~40ms on localhost
 
-## 배포
+## 📄 Configuration
 
-`master` 브랜치에 푸시하면 GitHub Pages가 빌드하고 배포합니다. `.github/workflows/jekyll-build.yml`은 pull request와 push마다 구조 및 내비게이션 동작 검사를 실행합니다.
+The blog posts on the demo serve as the documentation and configuration.
+
+## 💻 Commands
+
+All commands are run from the root of the project, from a terminal:
+
+Replace npm with your package manager of choice. `npm`, `pnpm`, `yarn`, `bun`, etc
+
+| Command                   | Action                                           |
+| :------------------------ | :----------------------------------------------- |
+| `npm install`             | Installs dependencies                            |
+| `npm run dev`             | Starts local dev server at `localhost:4321`      |
+| `npm run dev:network`     | Starts dev server on local network               |
+| `npm run sync`            | Generates TypeScript types for all Astro modules.|
+| `npm run build`           | Build your production site to `./dist/`          |
+| `npm run preview`         | Preview your build locally, before deploying     |
+| `npm run preview:network` | Starts preview server on local network           |
+| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
+| `npm run astro -- --help` | Get help using the Astro CLI                     |
+| `npm run lint`            | Run ESLint                                       |
+| `npm run lint:fix`        | Auto-fix ESLint issues                           |
+
+## 🗺️ Roadmap
+
+A few features I plan to implement
+- ⬜ Article Pages - Table of Contents
+- ⬜ Article Pages - Share on social media
+
+## ✨ Acknowledgement
+
+Theme inspired by [Paco Coursey](https://paco.me/), [Lee Robinson](https://leerob.io/) and [Hayden Bleasel](https://www.haydenbleasel.com/)
+
+
+## 🏛️ License
+
+MIT
+
+
+# 1.0.1 Update
+
+Added ability to run dev and preview on local network.
+added npm run dev:network
+added npm run preview:network
+
+Added slightly more particle density in both light and dark mode.
+
+Added subtle dark mode star and meteor animations.
+
+Removed eslint config
+

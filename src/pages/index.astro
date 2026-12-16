@@ -1,0 +1,248 @@
+---
+import { getCollection } from "astro:content"
+import PageLayout from "@layouts/PageLayout.astro"
+import ArrowCard from "@components/ArrowCard"
+import { SITE, SOCIALS } from "@consts"
+import { PUBLICATIONS_LIST } from "@data/publications"
+import TwinklingStars from "@components/TwinklingStars.astro"
+import MeteorShower from "@components/MeteorShower.astro"
+
+const posts = (await getCollection("blog"))
+  .filter(post => !post.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4)
+
+const projects = (await getCollection("projects"))
+  .filter(project => !project.data.draft)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 4)
+
+const news = [
+  { date: "2026.12", text: "Awarded Excellence Award (우수상) at the Samsung Medison AI SW Refactoring Contest." },
+  { date: "2026.12", text: "Open-sourced Obsidian Knowledge MCP (local hybrid RAG daemon) and AX Issue Portal." },
+  { date: "2025.07", text: "Joined Samsung Medison as a Software Engineer." },
+  { date: "2025.05", text: "Earned 3rd Place Academic Excellence Award in the SSAFY Embedded Track." },
+  { date: "2025.02", text: "Graduated Valedictorian (President's Award, GPA 4.31/4.50) from Kyung Hee Univ. and published MEF in J-KICS (SCOPUS)." },
+]
+---
+
+<PageLayout title="Home" description={SITE.DESCRIPTION}>
+
+  <!-- Light Mode: Particles -->
+  <div class="absolute inset-0 block dark:hidden">
+    <div id="particles1" class="fixed inset-0"></div>
+    <div id="particles2" class="fixed inset-0"></div>
+    <div id="particles3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Stars -->
+  <div class="absolute inset-0 bg-black hidden dark:block">
+    <div id="stars1" class="fixed inset-0"></div>
+    <div id="stars2" class="fixed inset-0"></div>
+    <div id="stars3" class="fixed inset-0"></div>
+  </div>
+
+  <!-- Dark Theme: Twinkling Stars / Meteors -->
+  <div id="galaxy" class="fixed inset-0">
+    <div class="hidden dark:block">
+      <TwinklingStars />
+      <MeteorShower />
+    </div>
+  </div>
+
+  <script is:inline src="/js/bg.js"></script>
+
+  <!-- HERO -->
+  <section class="relative h-screen w-full">
+    <div id="planetcont" class="animate absolute inset-0 top-1/4 overflow-hidden">
+      <div id="crescent" class="absolute top-0 left-1/2 -translate-x-1/2 w-[250vw] min-h-[100vh] aspect-square rounded-full p-[1px] bg-gradient-to-b from-black/25 dark:from-white/75 from-0% to-transparent to-5%">
+        <div id="planet" class="w-full h-full bg-white dark:bg-black rounded-full p-[1px] overflow-hidden flex justify-center">
+          <div id="blur" class="w-full h-20 rounded-full bg-neutral-900/25 dark:bg-white/25 blur-3xl"></div>
+        </div>
+      </div>
+    </div>
+    <div class="animate absolute h-full w-full flex items-center justify-center">
+      <div class="relative w-full h-full flex items-center justify-center">
+        <div class="p-5 text-center">
+          <p class="animated text-lg md:text-xl lg:text-2xl font-semibold opacity-75">
+            Hello, I am
+          </p>
+          <p class="animated text-2xl md:text-3xl lg:text-4xl font-bold uppercase text-black dark:text-white mt-1">
+            DongWoo Goo
+          </p>
+          <p class="animated text-sm md:text-base lg:text-lg opacity-75 mt-2 max-w-xl mx-auto">
+            Software Engineer @ Samsung Medison · AI Agent/RAG Systems &amp; Efficient Deep Learning
+          </p>
+          <div id="ctaButtons" class="animated flex flex-wrap gap-3 justify-center mt-6">
+            <a href="/blog" class="py-2 px-4 rounded truncate text-xs md:text-sm lg:text-base bg-black dark:bg-white text-white dark:text-black hover:opacity-75 blend">
+              Read my blog
+            </a>
+            <a href="/projects" class="py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend">
+              View projects
+            </a>
+            <a href="/cv" class="py-2 px-4 truncate rounded text-xs md:text-sm lg:text-base border border-black/25 dark:border-white/25 hover:bg-black/5 hover:dark:bg-white/15 blend">
+              CV (EN/KO)
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="relative bg-white dark:bg-black">
+    <div class="mx-auto max-w-screen-sm p-5 space-y-20 pb-16">
+
+      <!-- About Section (al-folio style profile + concise bio) -->
+      <section class="animate">
+        <div class="flex flex-col sm:flex-row items-start gap-6">
+          <img
+            src="/avatar.jpeg"
+            alt="DongWoo Goo"
+            class="size-24 sm:size-28 rounded-full object-cover border border-black/15 dark:border-white/20 shrink-0"
+          />
+          <div class="space-y-3 text-sm sm:text-base leading-relaxed">
+            <p class="font-semibold text-black dark:text-white text-lg">
+              구동우 (DongWoo Goo)
+            </p>
+            <p>
+              삼성메디슨에서 의료 진단기기 소프트웨어 인터페이스와 통신 미들웨어를 개발하고 있습니다. 로컬 하이브리드 RAG·MCP 서버, AI 자동화 도구, 자원 적응형 딥러닝에 관심이 많습니다.
+            </p>
+            <p class="text-sm opacity-80">
+              Kyung Hee Univ. EE &amp; CSE Double Major (Valedictorian, GPA 4.31/4.50) · J-KICS (SCOPUS) Co-first Author · 2024 ICPC Asia Seoul Regional Finalist.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- News / Milestones Section (al-folio inspired) -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between items-baseline">
+            <p class="font-semibold text-black dark:text-white">
+              News &amp; Milestones
+            </p>
+            <a href="/work" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend text-sm">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                Work timeline
+              </span>
+            </a>
+          </div>
+          <ul class="space-y-2.5 border-t border-black/10 dark:border-white/20 pt-4 text-sm">
+            {news.map((item) => (
+              <li class="flex flex-col sm:flex-row sm:gap-4">
+                <span class="font-mono text-xs uppercase opacity-65 shrink-0 sm:w-20 pt-0.5">{item.date}</span>
+                <span>{item.text}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Selected Publications Preview (al-folio inspired) -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between items-baseline">
+            <p class="font-semibold text-black dark:text-white">
+              Selected publications
+            </p>
+            <a href="/publications" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend text-sm">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                All publications
+              </span>
+            </a>
+          </div>
+          <ul class="space-y-3">
+            {PUBLICATIONS_LIST.map((pub) => (
+              <li class="p-4 border rounded-lg border-black/15 dark:border-white/20 hover:bg-black/5 dark:hover:bg-white/10 blend">
+                <div class="flex items-center gap-2 text-xs mb-1">
+                  <span class="px-1.5 py-0.5 rounded bg-black dark:bg-white text-white dark:text-black font-semibold">{pub.venueShort}</span>
+                  <span class="opacity-70">{pub.dateLabel}</span>
+                </div>
+                <a href={pub.paperUrl} target="_blank" rel="noopener noreferrer" class="font-semibold text-sm text-black dark:text-white hover:underline underline-offset-2">
+                  {pub.title} ↗
+                </a>
+                <p class="text-xs opacity-75 mt-1 line-clamp-2">{pub.summary}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Project Preview Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between items-baseline">
+            <p class="font-semibold text-black dark:text-white">
+              Public projects
+            </p>
+            <a href="/projects" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend text-sm">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                All projects
+              </span>
+            </a>
+          </div>
+          <ul class="space-y-4">
+            {projects.map((project) => (
+              <li>
+                <ArrowCard entry={project} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Blog Preview Section -->
+      <section class="animate">
+        <div class="space-y-4">
+          <div class="flex justify-between items-baseline">
+            <p class="font-semibold text-black dark:text-white">
+              Recent posts
+            </p>
+            <a href="/blog" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend text-sm">
+              <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                All posts
+              </span>
+            </a>
+          </div>
+          <ul class="space-y-4">
+            {posts.map((post) => (
+              <li>
+                <ArrowCard entry={post} />
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <!-- Contact Section -->
+      <section class="animate">
+        <div>
+          <p class="font-semibold text-black dark:text-white">
+            Let's Connect
+          </p>
+          <p class="text-sm mt-1">
+            Reach out via email, GitHub, or LinkedIn.
+          </p>
+          <div class="grid grid-cols-4 gap-y-2 mt-4 auto-cols-min text-sm">
+            {SOCIALS.map((social) => (
+              <>
+                <div class="col-span-1 flex items-center gap-1">
+                  <span class="whitespace-nowrap truncate">
+                    {social.NAME}
+                  </span>
+                </div>
+                <div class="col-span-3 truncate">
+                  <a href={social.HREF} target="_blank" rel="noopener noreferrer" class="w-fit group flex gap-1 items-center underline decoration-[.5px] decoration-black/25 dark:decoration-white/50 hover:decoration-black dark:hover:decoration-white text-black dark:text-white underline-offset-2 blend">
+                    <span class="text-black/75 dark:text-white/75 group-hover:text-black group-hover:dark:text-white blend">
+                      {social.TEXT}
+                    </span>
+                  </a>
+                </div>
+              </>
+            ))}
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</PageLayout>
