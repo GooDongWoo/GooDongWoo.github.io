@@ -1,0 +1,60 @@
+---
+import { SOCIALS } from "@consts"
+
+const quickLinks = SOCIALS.filter((s) => s.NAME === "GitHub" || s.NAME === "LinkedIn")
+---
+
+<aside
+  aria-label="Author"
+  class="mb-8 p-4 sm:p-5 rounded-xl border border-black/15 dark:border-white/20 bg-black/[0.02] dark:bg-white/[0.03] flex flex-col sm:flex-row items-center gap-4"
+>
+  <a
+    href="/"
+    class="portrait-studio size-14 rounded-full overflow-hidden border border-black/15 dark:border-white/20 shrink-0 block"
+    aria-label="DongWoo Goo Home"
+  >
+    <img
+      src="/profile.webp"
+      alt="DongWoo Goo"
+      width="480"
+      height="640"
+      loading="lazy"
+      decoding="async"
+      class="w-full h-full object-cover object-[50%_18%] scale-105"
+    />
+  </a>
+
+  <div class="flex-1 text-center sm:text-left min-w-0">
+    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-0.5">
+      <a
+        href="/"
+        class="font-semibold text-sm text-black dark:text-white hover:underline underline-offset-2"
+      >
+        DongWoo Goo (구동우)
+      </a>
+      <span class="text-xs opacity-65">· Software Engineer @ Samsung Medison</span>
+    </div>
+    <p class="text-xs opacity-75 mt-1 leading-relaxed">
+      의료 진단기기 SW와 로컬 하이브리드 RAG · AI 에이전트 시스템을 만들고 기록합니다.
+    </p>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-center gap-1.5 shrink-0">
+    {quickLinks.map((social) => (
+      <a
+        href={social.HREF}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs px-2.5 py-1 rounded-full border border-black/15 dark:border-white/20 bg-black/[0.03] dark:bg-white/[0.08] text-black/80 dark:text-white/85 hover:bg-black/10 dark:hover:bg-white/20 blend"
+      >
+        {social.NAME}
+      </a>
+    ))}
+    <a
+      href="/cv"
+      class="text-xs px-2.5 py-1 rounded-full border border-black/15 dark:border-white/20 bg-black/[0.03] dark:bg-white/[0.08] text-black/80 dark:text-white/85 hover:bg-black/10 dark:hover:bg-white/20 blend"
+    >
+      CV
+    </a>
+  </div>
+</aside>
