@@ -172,6 +172,16 @@ article img {
   @apply w-full aspect-square text-white opacity-70 hover:opacity-90;
 }
 
+.portrait-studio {
+  background: radial-gradient(circle at 50% 30%, #f8f9fb 0%, #eef0f4 72%, #e6e9ef 100%);
+  box-shadow: 0 8px 24px -12px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+html.dark .portrait-studio {
+  background: radial-gradient(circle at 50% 34%, #262933 0%, #15171d 68%, #0d0e12 100%);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
 @media print {
   html,
   body,
@@ -182,6 +192,12 @@ article img {
   .animate {
     opacity: 1 !important;
     transform: none !important;
+  }
+  .portrait-studio {
+    background: #eef0f4 !important;
+    box-shadow: none !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }
 
