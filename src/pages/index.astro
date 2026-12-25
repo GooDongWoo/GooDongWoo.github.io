@@ -92,24 +92,46 @@ const news = [
   <div class="relative bg-white dark:bg-black">
     <div class="mx-auto max-w-screen-sm p-5 space-y-20 pb-16">
 
-      <!-- About Section (al-folio style profile + concise bio) -->
+      <!-- About Section (al-folio style editorial portrait + concise bio) -->
       <section class="animate">
-        <div class="flex flex-col sm:flex-row items-start gap-6">
-          <img
-            src="/avatar.jpeg"
-            alt="DongWoo Goo"
-            class="size-24 sm:size-28 rounded-full object-cover border border-black/15 dark:border-white/20 shrink-0"
-          />
-          <div class="space-y-3 text-sm sm:text-base leading-relaxed">
-            <p class="font-semibold text-black dark:text-white text-lg">
-              구동우 (DongWoo Goo)
-            </p>
+        <div class="flex flex-col sm:flex-row items-center sm:items-start gap-6 sm:gap-7">
+          <div class="portrait-studio w-32 sm:w-36 aspect-[3/4] rounded-2xl overflow-hidden border border-black/15 dark:border-white/20 shrink-0 transition-transform duration-300 ease-in-out hover:-translate-y-0.5">
+            <img
+              src="/profile.webp"
+              alt="DongWoo Goo"
+              width="480"
+              height="640"
+              decoding="async"
+              class="w-full h-full object-cover object-top"
+            />
+          </div>
+          <div class="space-y-3 text-sm sm:text-base leading-relaxed text-center sm:text-left">
+            <div>
+              <p class="font-semibold text-black dark:text-white text-lg">
+                구동우 (DongWoo Goo)
+              </p>
+              <p class="text-xs opacity-65 mt-0.5">
+                Software Engineer @ Samsung Medison · AI Agent/RAG Systems
+              </p>
+            </div>
             <p>
               삼성메디슨에서 의료 진단기기 소프트웨어 인터페이스와 통신 미들웨어를 개발하고 있습니다. 로컬 하이브리드 RAG·MCP 서버, AI 자동화 도구, 자원 적응형 딥러닝에 관심이 많습니다.
             </p>
             <p class="text-sm opacity-80">
               Kyung Hee Univ. EE &amp; CSE Double Major (Valedictorian, GPA 4.31/4.50) · J-KICS (SCOPUS) Co-first Author · 2024 ICPC Asia Seoul Regional Finalist.
             </p>
+            <div class="flex flex-wrap justify-center sm:justify-start gap-2 pt-1">
+              {SOCIALS.map((social) => (
+                <a
+                  href={social.HREF}
+                  target={social.HREF.startsWith("mailto:") ? undefined : "_blank"}
+                  rel={social.HREF.startsWith("mailto:") ? undefined : "noopener noreferrer"}
+                  class="text-xs px-2.5 py-1 rounded-full border border-black/15 dark:border-white/20 bg-black/[0.03] dark:bg-white/[0.08] text-black/80 dark:text-white/85 hover:bg-black/10 dark:hover:bg-white/20 blend"
+                >
+                  {social.NAME}{social.HREF.startsWith("mailto:") ? "" : " ↗"}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>

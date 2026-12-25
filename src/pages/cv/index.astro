@@ -48,28 +48,41 @@ const skills = [
 
 <PageLayout title={CV.TITLE} description={CV.DESCRIPTION}>
   <TopLayout>
-    <div class="animate flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
-          Curriculum Vitae
-        </h1>
-        <div class="mt-1">
-          DongWoo Goo (구동우) · Software Engineer &amp; AI Systems
+    <div class="animate flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-5">
+      <div class="space-y-3">
+        <div>
+          <h1 class="text-3xl font-semibold text-black dark:text-white mt-2">
+            Curriculum Vitae
+          </h1>
+          <div class="mt-1">
+            DongWoo Goo (구동우) · Software Engineer &amp; AI Systems
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 print:hidden">
+          <div class="inline-flex rounded-full border border-black/15 dark:border-white/20 p-0.5 text-xs font-semibold">
+            <button type="button" id="cv-lang-en" class="px-3 py-1 rounded-full bg-black dark:bg-white text-white dark:text-black blend">EN</button>
+            <button type="button" id="cv-lang-ko" class="px-3 py-1 rounded-full hover:bg-black/5 dark:hover:bg-white/15 blend">KO</button>
+          </div>
+          <button
+            type="button"
+            id="cv-print-btn"
+            class="px-3 py-1.5 text-xs font-semibold rounded-full border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
+          >
+            Print / Save PDF
+          </button>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 print:hidden">
-        <div class="inline-flex rounded-full border border-black/15 dark:border-white/20 p-0.5 text-xs font-semibold">
-          <button type="button" id="cv-lang-en" class="px-3 py-1 rounded-full bg-black dark:bg-white text-white dark:text-black blend">EN</button>
-          <button type="button" id="cv-lang-ko" class="px-3 py-1 rounded-full hover:bg-black/5 dark:hover:bg-white/15 blend">KO</button>
-        </div>
-        <button
-          type="button"
-          id="cv-print-btn"
-          class="px-3 py-1.5 text-xs font-semibold rounded-full border border-black/20 dark:border-white/25 hover:bg-black/5 dark:hover:bg-white/15 text-black dark:text-white blend"
-        >
-          Print / Save PDF
-        </button>
+      <div class="portrait-studio w-24 sm:w-28 aspect-[3/4] rounded-xl overflow-hidden border border-black/15 dark:border-white/20 shrink-0">
+        <img
+          src="/profile.webp"
+          alt="DongWoo Goo"
+          width="480"
+          height="640"
+          decoding="async"
+          class="w-full h-full object-cover object-top"
+        />
       </div>
     </div>
   </TopLayout>
